@@ -5,7 +5,7 @@ const {
   } = require('./utils');
   const loadFacenet = require('./dnn/loadFacenet');
   const { extractResults } = require('./dnn/ssdUtils');
-  const uuid = require('uuid/v1');
+  const { v1: uuid } = require('uuid');
   const talking = require('../speech/talking');
   const learning = false;
   
