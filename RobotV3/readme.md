@@ -4,8 +4,10 @@
 ssh pi@mechi
 (enter PW)
 cd Mechi/RobotV3
-sudo python3 app.py
+export MECHI_CONTROL_TOKEN="$(openssl rand -hex 32)"
+python3 app.py
 ```
 
-Connect your phone to the same network.
-Browse on your phone to http://mechi
+Connect your phone to the same trusted network. Open
+`http://mechi/?token=<the value of MECHI_CONTROL_TOKEN>`, replacing the placeholder
+with the token printed with `echo "$MECHI_CONTROL_TOKEN"`.

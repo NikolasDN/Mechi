@@ -5,38 +5,25 @@
     <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"> </script>
     <script type=text/javascript>
       $(function() {
-        $("#up").mousedown(function (event) { $.getJSON('/press/0', { }, function(data) { }); return false; });
-        $("#up").mouseup(function (event) { $.getJSON('/release', { }, function(data) { }); return false; });
+        const controlHeaders = { 'Authorization': 'Bearer ' + {{ control_token|tojson }} };
+        function control(url) {
+          return $.ajax({ url: url, method: 'POST', headers: controlHeaders });
+        }
 
-        $("#left").mousedown(function (event) { $.getJSON('/press/1', { }, function(data) { }); return false; });
-        $("#left").mouseup(function (event) { $.getJSON('/release', { }, function(data) { }); return false; });
-
-        $("#right").mousedown(function (event) { $.getJSON('/press/2', { }, function(data) { }); return false; });
-        $("#right").mouseup(function (event) { $.getJSON('/release', { }, function(data) { }); return false; });
-
-        $("#down").mousedown(function (event) { $.getJSON('/press/3', { }, function(data) { }); return false; });
-        $("#down").mouseup(function (event) { $.getJSON('/release', { }, function(data) { }); return false; });
-
-        $("#center").mousedown(function (event) { $.getJSON('/release', { }, function(data) { }); return false; });
-
-        $("#up").on('touchstart', function (event) { $.getJSON('/press/0', { }, function(data) { }); return false; });
-        $("#up").on('touchend', function (event) { $.getJSON('/release', { }, function(data) { }); return false; });
-
-        $("#left").on('touchstart', function (event) { $.getJSON('/press/1', { }, function(data) { }); return false; });
-        $("#left").on('touchend', function (event) { $.getJSON('/release', { }, function(data) { }); return false; });
-
-        $("#right").on('touchstart', function (event) { $.getJSON('/press/2', { }, function(data) { }); return false; });
-        $("#right").on('touchend', function (event) { $.getJSON('/release', { }, function(data) { }); return false; });
-
-        $("#down").on('touchstart', function (event) { $.getJSON('/press/3', { }, function(data) { }); return false; });
-        $("#down").on('touchend', function (event) { $.getJSON('/release', { }, function(data) { }); return false; });
-
-        $("#center").on('touchstart', function (event) { $.getJSON('/release', { }, function(data) { }); return false; });
+        $("#up").on('mousedown touchstart', function () { control('/press/0'); return false; });
+        $("#up").on('mouseup touchend', function () { control('/release'); return false; });
+        $("#left").on('mousedown touchstart', function () { control('/press/1'); return false; });
+        $("#left").on('mouseup touchend', function () { control('/release'); return false; });
+        $("#right").on('mousedown touchstart', function () { control('/press/2'); return false; });
+        $("#right").on('mouseup touchend', function () { control('/release'); return false; });
+        $("#down").on('mousedown touchstart', function () { control('/press/3'); return false; });
+        $("#down").on('mouseup touchend', function () { control('/release'); return false; });
+        $("#center").on('mousedown touchstart mouseup touchend', function () { control('/release'); return false; });
       });
     </script> 
   </head>
   <body>
-    <img src="{{ url_for('video_feed') }}" width="100%">
+    <img src="{{ url_for('video_feed', token=control_token) }}" width="100%">
     <hr>
     <div class="flex-container">
       <div id="up" style="background-image: url('static/assets/up.png'); background-size: contain; width: 200px; height: 200px;">
